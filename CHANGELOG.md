@@ -1,3 +1,7 @@
+# 0.17.0 (Nov 27, 2026)
+* Added `storage_type` (default `gp3`, was hard-coded `gp2`). Existing instances convert from gp2 to gp3 on their next apply: an online modification followed by several hours of storage optimization with slightly elevated latency. Set `storage_type: gp2` to keep the old type.
+* Added `monitoring_interval` (default `5`, unchanged) to control the Enhanced Monitoring sample rate; `0` disables it.
+
 # 0.16.1 (Sep 21, 2026)
 * Enabled `copy_tags_to_snapshot` so automated and final snapshots carry the workspace tags.
 
