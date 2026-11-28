@@ -35,6 +35,35 @@ When enabled, allocated_storage is only used for setting the initial storage siz
 EOF
 }
 
+variable "storage_type" {
+  type        = string
+  default     = "gp2"
+  description = <<EOF
+EBS storage type for the instance: gp2 (default, unchanged for existing instances) or gp3.
+gp3 includes a 3,000 IOPS / 125 MiB/s baseline below 400 GiB and costs about 20% less than gp2.
+Changing an existing instance from gp2 to gp3 is an online modification followed by several hours of storage optimization.
+EOF
+
+  validation {
+    condition     = contains(["gp2", "gp3"], var.storage_type)
+    error_message = "storage_type must be gp2 or gp3."
+  }
+}
+
+variable "monitoring_interval" {
+  type        = number
+  default     = 5
+  description = <<EOF
+Seconds between Enhanced Monitoring OS metric samples: 0 (off), 1, 5, 10, 15, 30 or 60.
+These metrics land in the account-wide RDSOSMetrics CloudWatch log group; a 5s interval ingests about 12x the data of 60s.
+EOF
+
+  validation {
+    condition     = contains([0, 1, 5, 10, 15, 30, 60], var.monitoring_interval)
+    error_message = "monitoring_interval must be one of 0, 1, 5, 10, 15, 30, 60."
+  }
+}
+
 variable "backup_retention_period" {
   type        = number
   default     = 5

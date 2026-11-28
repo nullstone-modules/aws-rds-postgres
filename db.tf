@@ -17,7 +17,7 @@ resource "aws_db_instance" "this" {
   allocated_storage           = var.allocated_storage
   max_allocated_storage       = var.max_allocated_storage
   storage_encrypted           = true
-  storage_type                = "gp2"
+  storage_type                = var.storage_type
   port                        = local.port
   vpc_security_group_ids      = [aws_security_group.this.id]
   tags                        = local.tags
@@ -40,8 +40,8 @@ resource "aws_db_instance" "this" {
   copy_tags_to_snapshot   = true
 
   enabled_cloudwatch_logs_exports = ["postgresql", "upgrade"]
-  monitoring_interval             = 5
-  monitoring_role_arn             = aws_iam_role.monitoring.arn
+  monitoring_interval             = var.monitoring_interval
+  monitoring_role_arn             = var.monitoring_interval > 0 ? aws_iam_role.monitoring.arn : null
 
   lifecycle {
     ignore_changes = [username, final_snapshot_identifier]

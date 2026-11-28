@@ -21,6 +21,8 @@ Security scanning is graciously provided by Bridgecrew. Bridgecrew is the leadin
 - `postgres_version: string` - Postgres Engine Version - default: 12
 - `instance_class: string` - Postgres Instance Class - default: db.t3.micro
 - `allocated_storage: number` - Allocated storage in GB - default: 10
+- `storage_type: string` - EBS storage type, `gp2` or `gp3` - default: gp2
+- `monitoring_interval: number` - Enhanced Monitoring interval in seconds (0, 1, 5, 10, 15, 30, 60) - default: 5
 - `backup_retention_period: number` - The days to retain backups - default: 5
 
 ## Outputs
