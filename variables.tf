@@ -37,9 +37,9 @@ EOF
 
 variable "storage_type" {
   type        = string
-  default     = "gp3"
+  default     = "gp2"
   description = <<EOF
-EBS storage type for the instance: gp3 (default) or gp2.
+EBS storage type for the instance: gp2 (default, unchanged for existing instances) or gp3.
 gp3 includes a 3,000 IOPS / 125 MiB/s baseline below 400 GiB and costs about 20% less than gp2.
 Changing an existing instance from gp2 to gp3 is an online modification followed by several hours of storage optimization.
 EOF

@@ -1,5 +1,5 @@
-# 0.17.0 (Nov 27, 2026)
-* Added `storage_type` (default `gp3`, was hard-coded `gp2`). Existing instances convert from gp2 to gp3 on their next apply: an online modification followed by several hours of storage optimization with slightly elevated latency. Set `storage_type: gp2` to keep the old type.
+# 0.17.0 (Nov 28, 2026)
+* Added `storage_type` (default `gp2`, matching the previous hard-coded value, so existing instances are unchanged). Set `storage_type: gp3` to switch: an online modification followed by several hours of storage optimization with slightly elevated latency; gp3 costs about 20% less and has a 3,000 IOPS / 125 MiB/s baseline below 400 GiB.
 * Added `monitoring_interval` (default `5`, unchanged) to control the Enhanced Monitoring sample rate; `0` disables it.
 
 # 0.16.1 (Sep 21, 2026)
