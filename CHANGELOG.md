@@ -1,3 +1,7 @@
+# 0.18.0 (Dec 14, 2026)
+* Switched `metrics_reader` from an IAM user with access keys to an IAM role assumable by the Nullstone agent. The output is now `{ role_arn, session_duration }` and no longer sensitive.
+* Upgrading deletes the `log-reader-*` IAM user and its access key.
+
 # 0.17.0 (Nov 27, 2026)
 * Added `storage_type` (default `gp2`, matching the previous hard-coded value, so existing instances are unchanged). Set `storage_type: gp3` to switch: an online modification followed by several hours of storage optimization with slightly elevated latency; gp3 costs about 20% less and has a 3,000 IOPS / 125 MiB/s baseline below 400 GiB.
 * Added `monitoring_interval` (default `5`, unchanged) to control the Enhanced Monitoring sample rate; `0` disables it.
