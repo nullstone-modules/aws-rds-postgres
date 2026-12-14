@@ -83,12 +83,10 @@ output "metrics_provider" {
 
 output "metrics_reader" {
   value = {
-    name       = aws_iam_user.log_reader.name
-    access_key = aws_iam_access_key.log_reader.id
-    secret_key = aws_iam_access_key.log_reader.secret
+    role_arn         = aws_iam_role.log_reader.arn
+    session_duration = 3600
   }
-  description = "object({ name: string, access_key: string, secret_key: string }) ||| An AWS User with explicit privilege to read metrics from Cloudwatch."
-  sensitive   = true
+  description = "object({ role_arn: string, session_duration: number }) ||| An IAM role with explicit privilege to read logs and metrics from Cloudwatch. Assumable by the Nullstone agent."
 }
 
 output "metrics_mappings" {
