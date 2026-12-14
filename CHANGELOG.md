@@ -1,3 +1,8 @@
+# 0.19.0 (Dec 14, 2026)
+* Upgraded pg-db-admin to 0.11, which removes the db admin invoker IAM user and its access key.
+* Removed the `db_admin_invoker` output. Only postgres access modules older than 0.6.0 read it.
+* Upgrading deletes the `*-invoker` IAM user, its access key and policy, and the function URL permission.
+
 # 0.18.0 (Dec 14, 2026)
 * Switched `metrics_reader` from an IAM user with access keys to an IAM role assumable by the Nullstone agent. The output is now `{ role_arn, session_duration }` and no longer sensitive.
 * Upgrading deletes the `log-reader-*` IAM user and its access key.
